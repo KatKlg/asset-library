@@ -133,9 +133,14 @@ def attach_preview(asset: dict) -> None:
         asset["preview"] = {"kind": "plot", "real": True,
                             "data": json.loads(real_json.read_text(encoding="utf-8"))}
         return
-    # Convention: preview.html / preview.png next to the asset's files.
+    # Convention: generated <Name>.preview.html, then preview.html / preview.png.
     if asset["files"]:
         folder = (LIBRARY / asset["files"][0]["path"]).parent
+        generated_html = folder / f"{name}.preview.html"
+        if generated_html.is_file():
+            asset["preview"] = {"kind": "html", "real": True,
+                                "html": generated_html.read_text(encoding="utf-8")}
+            return
         html_pv = folder / "preview.html"
         png_pv = folder / "preview.png"
         if html_pv.is_file():
