@@ -5,6 +5,7 @@
 
 import SwiftUI
 import AppKit
+import CatooUI
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -22,7 +23,11 @@ struct AssetLibraryApp: App {
 
     var body: some Scene {
         WindowGroup("Asset Library") {
+            // The app is its own demo: real WindowServer backdrop blur +
+            // glass background, straight from the CatooUI package.
             ContentView()
+                .mainWindowGlassBackground()
+                .background(GlassWindowConfigurator())
         }
         .defaultSize(width: 1150, height: 780)
     }

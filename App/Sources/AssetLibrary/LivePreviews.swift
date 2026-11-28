@@ -33,7 +33,9 @@ struct LivePreview: View {
     }
 
     private var hasLive: Bool {
-        ["GlassPanel", "NeonMeter", "Knob", "GradientSlider", "NeonButtonStyles"].contains(name)
+        ["GlassPanel", "NeonMeter", "Knob", "GradientSlider", "NeonButtonStyles",
+         "AccentToggleStyle", "BalanceSlider", "BalanceArcControl", "PresetArcControl",
+         "PanelGlassSurface", "VisualEffectView", "GlassWindowConfigurator"].contains(name)
     }
 
     @ViewBuilder private var content: some View {
@@ -43,6 +45,13 @@ struct LivePreview: View {
         case "Knob": KnobLive()
         case "GradientSlider": GradientSliderLive()
         case "NeonButtonStyles": ButtonsLive()
+        case "AccentToggleStyle": ToggleLive()
+        case "BalanceSlider": BalanceSliderLive()
+        case "BalanceArcControl": BalanceArcLive()
+        case "PresetArcControl": PresetsLive()
+        case "PanelGlassSurface": PanelSurfaceLive()
+        case "VisualEffectView": VisualEffectLive()
+        case "GlassWindowConfigurator": GlassWindowLive()
         case "WindowGlassBackground": BackgroundLive()
         case "Biquad": BiquadPlotView()
         default: StaticPreview(name: name)
@@ -129,6 +138,111 @@ private struct BackgroundLive: View {
                 .font(.callout)
                 .foregroundStyle(.secondary)
         }
+    }
+}
+
+private struct ToggleLive: View {
+    @State private var on = true
+    var body: some View {
+        VStack(spacing: 18) {
+            Toggle("Adaptive processing", isOn: $on).toggleStyle(AccentToggleStyle())
+            Toggle("Small track", isOn: $on)
+                .toggleStyle(AccentToggleStyle(trackWidth: 32, trackHeight: 20))
+        }
+        .padding(28)
+    }
+}
+
+private struct BalanceSliderLive: View {
+    @State private var value = -0.4
+    var body: some View {
+        VStack(spacing: 12) {
+            BalanceSlider(value: $value)
+                .frame(maxWidth: 340)
+            Text(value, format: .number.precision(.fractionLength(2)))
+                .font(.system(.callout, design: .monospaced))
+                .foregroundStyle(.secondary)
+        }
+        .padding(28)
+    }
+}
+
+private struct BalanceArcLive: View {
+    @State private var value = 0.35
+    var body: some View {
+        HStack(spacing: 30) {
+            BalanceArcControl(value: $value)
+            BalanceArcControl(value: $value, width: 110, height: 92, buttonSize: 24)
+        }
+        .padding(28)
+    }
+}
+
+private struct PresetsLive: View {
+    @State private var occupied: Set<Int> = [0, 2]
+    @State private var selected: Int? = 0
+    var body: some View {
+        VStack(spacing: 16) {
+            PresetArcControl(occupiedSlots: occupied, selectedSlot: selected,
+                             onSelect: { selected = $0 },
+                             onSave: { occupied.insert($0); selected = $0 },
+                             width: 150, height: 82, dotSize: 14, saveButtonSize: 34)
+            Text("Tap a dot to recall · drag the save icon onto a dot")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .padding(28)
+    }
+}
+
+private struct PanelSurfaceLive: View {
+    var body: some View {
+        ZStack {
+            PanelGlassSurface()
+                .modifier(SoftPanelShadow())
+            Text("Any custom panel can share this surface")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        }
+        .frame(width: 360, height: 150)
+        .padding(28)
+    }
+}
+
+private struct VisualEffectLive: View {
+    var body: some View {
+        ZStack {
+            LinearGradient(colors: [.pink.opacity(0.4), .blue.opacity(0.4)],
+                           startPoint: .topLeading, endPoint: .bottomTrailing)
+            VStack {
+                Text("NSVisualEffectView (.hudWindow)")
+                    .font(.callout)
+                    .padding(20)
+                    .background(VisualEffectView(material: .hudWindow, cornerRadius: 14))
+                Text("Real AppKit material, rounded")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .padding(.top, 14)
+            }
+        }
+    }
+}
+
+private struct GlassWindowLive: View {
+    var body: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "macwindow")
+                .font(.system(size: 40))
+                .foregroundStyle(LinearGradient(colors: [.pink, .purple, .blue],
+                                                startPoint: .leading, endPoint: .trailing))
+            Text("You're looking at it.")
+                .font(.headline)
+            Text("This entire app window uses GlassWindowConfigurator +\nWindowGlassBackground. Move it over other windows —\nthey show through, blurred by the WindowServer.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+        }
+        .padding(28)
     }
 }
 
