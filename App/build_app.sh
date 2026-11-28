@@ -35,5 +35,19 @@ cat > "$BUNDLE/Contents/Info.plist" <<'PLIST'
 </plist>
 PLIST
 
+if [ -f "Resources/AppIcon.png" ]; then
+    echo "== Building app icon =="
+    ICONSET="AppIcon.iconset"
+    rm -rf "$ICONSET"; mkdir -p "$ICONSET"
+    for size in 16 32 128 256 512; do
+        sips -z "$size" "$size" Resources/AppIcon.png --out "$ICONSET/icon_${size}x${size}.png" >/dev/null
+        double=$((size * 2))
+        sips -z "$double" "$double" Resources/AppIcon.png --out "$ICONSET/icon_${size}x${size}@2x.png" >/dev/null
+    done
+    iconutil -c icns "$ICONSET" -o "$BUNDLE/Contents/Resources/AppIcon.icns"
+    rm -rf "$ICONSET"
+    /usr/libexec/PlistBuddy -c "Add :CFBundleIconFile string AppIcon" "$BUNDLE/Contents/Info.plist"
+fi
+
 codesign --force --sign - "$BUNDLE" >/dev/null 2>&1 || true
 echo "Done: $(cd .. && pwd)/$APP_NAME.app"
