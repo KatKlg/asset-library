@@ -8,9 +8,10 @@ three jobs:
 - **Prompt A** — Kimi web *invents* a new starter template.
 - **Prompt B** — *raw export* of an existing gallery template into
   `sources/` (a reference archive, NOT a browsable library asset).
-- **Prompt C** — *the main one*: extract ONE named element (e.g. the
-  shrine) from an exported source into a standalone, parameterized,
-  individually previewable library asset.
+- **Prompt C** — *the main one*: extract elements from an exported source
+  into standalone, parameterized, individually previewable library assets.
+  Give it a whole list — it works through the queue across as many
+  replies as needed (you just say "continue").
 
 For any prompt: copy the code block, fill in the bracketed placeholders,
 paste into Kimi on the website. Save files at the paths in their first-line
@@ -18,9 +19,10 @@ comments. Registry entries (A and C) go into
 `~/.config/agents/assets-library/registry.md`. Then ask the CLI agent to
 verify and commit.
 
-Typical flow for a gallery game: **B once** (get the original source onto
-disk), then **C repeatedly**, one asset at a time — shrine, ink shader,
-mountains, rain, audio — each with its own registry entry and preview.
+Typical flow for a gallery template: **B once** (get the original source
+onto disk + the asset map), then **C once per batch** — paste the whole
+asset map and let it work through the queue; each asset gets its own
+module, preview, and registry entry.
 
 ---
 
@@ -156,60 +158,78 @@ OUTPUT FORMAT (strict)
 
 ---
 
-## Prompt C — Extract ONE element as a standalone library asset
+## Prompt C — Extract elements as standalone library assets (batch mode)
 
-Use this repeatedly, one asset at a time, after a Prompt B export (or
-directly against a gallery template if you don't need the full source).
-Example assets: the shrine procedural model, the ink-wash shader, the
-rain effect, the synthesized bell sound, a HUD component.
+Use this after a Prompt B export (or directly against a gallery template
+if you don't need the full source). Paste the whole asset list — the
+model works through the queue and continues across replies until the
+list is done. Works for any source: games, 3D scenes, websites, UI kits,
+audio toys, animations.
 
 ```text
-You are extracting ONE reusable asset from an existing template into my
+You are extracting reusable assets from an existing template into my
 personal asset library. The library is organized BY ELEMENT, not by app:
-someone searching "shrine" must find a standalone shrine module with its
-own preview, never a whole game.
+every element becomes a standalone module with its own preview, found by
+searching what it IS (a shader, a button, a sound), never by the app it
+came from.
 
-SOURCE TEMPLATE: [name, e.g. "Bronze Rain Pilgrim"]
-ASSET TO EXTRACT: [exactly one element, e.g. "the shrine procedural model"]
-SOURCE LOCATION: [file + symbol, from the README's asset map, e.g.
-"src/game/world.js — createShrine() and its helpers"]
+SOURCE TEMPLATE: [name of the gallery template or exported source]
+ASSET QUEUE: [paste the asset list — e.g. the asset map from the export
+README, or your own list like "all shaders; all audio effects; the HUD
+components". Be as specific or as broad as you like.]
+PRIORITY: [optional — which assets first, or "your choice"]
 
-EXTRACTION RULES
-1. Preserve the original algorithm/geometry/shader code faithfully.
-   This is an extraction, not a redesign — no simplified stand-ins.
-2. Make it STANDALONE: the module must not import anything from the
-   source template. Inline any helpers it needs. The only allowed
-   import is `three` (and `three/addons/...`) for 3D assets; pure
-   JS/Web Audio/CSS assets should have zero imports.
+WORK THROUGH THE QUEUE AUTONOMOUSLY
+- Extract assets one at a time, in priority order, but put AS MANY
+  COMPLETE assets in each reply as fit without cutting anything.
+- When approaching the reply length limit: finish the current asset
+  completely (module + preview + registry entry), write "CONTINUE?"
+  and stop. On "continue", resume with the next queued asset. Never
+  shrink, simplify, or skip an asset to fit more into a reply.
+- Keep a running count: end each reply with "Done: X of Y queued".
+- If an asset turns out to be inseparable from another (shared
+  geometry, coupled shaders), extract them as one combined asset and
+  note it in the registry entry instead of forcing them apart.
+
+EXTRACTION RULES (apply to every asset)
+1. Preserve the original algorithm/geometry/shader/audio code
+   faithfully. This is extraction, not redesign — no simplified
+   stand-ins, no "improvements".
+2. Make each asset STANDALONE: the module must not import anything from
+   the source template or from other extracted assets. Inline any
+   helpers it needs. The only allowed import is `three` (and
+   `three/addons/...`) for 3D assets; pure JS/Web Audio/CSS assets
+   should have zero imports.
 3. Make it PARAMETERIZED like a UI component: export a factory
-   `create[AssetName](params = {})` (e.g. returning a THREE.Group,
-   a material, a shader object, or an audio function). Every hardcoded
-   color, size, count, or intensity a user might want to tweak becomes
-   a parameter whose DEFAULT equals the original value.
-4. The asset gets its own folder:
+   `create[AssetName](params = {})` (returning e.g. a THREE.Group, a
+   material, a shader object, a DOM element, or an audio function —
+   whatever fits the asset). Every hardcoded color, size, count, or
+   intensity a user might want to tweak becomes a parameter whose
+   DEFAULT equals the original value.
+4. Each asset gets its own folder:
    `packages/CatooWeb/<category>/[AssetName]/` where <category> is one
    of: art, shaders, effects, audio, ui.
    containing exactly:
    - `[AssetName].js` — the module, with brief comments on each param.
    - `[AssetName].preview.html` — a STANDALONE preview page that renders
-     ONLY this asset on a neutral dark background (centered, framed,
-     slowly orbiting camera for 3D; an interactive trigger for audio;
-     animated if the asset is animated). Use an import map for `three`
+     ONLY this asset on a neutral dark background (centered and framed;
+     slowly orbiting camera for 3D; a play button for audio; animated
+     if the asset is animated; a visible hover/press state for UI).
+     Use an import map for `three`
      (`https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js`
      and `.../examples/jsm/` for addons). No other CDNs, no frameworks.
      The preview must work by just opening the file in a browser.
-5. Keep it small: if the element has natural sub-parts (e.g. shrine =
-   base + roof + lanterns), extract the whole element as one asset and
-   list the sub-parts as future candidates in the registry entry's
-   improvement ideas. One asset per reply.
+5. If an element has natural sub-parts, extract the whole element as
+   one asset and list sub-parts as future candidates in its registry
+   entry's improvement ideas. Do not fragment into tiny pieces.
 
-OUTPUT FORMAT (strict)
+OUTPUT FORMAT (strict, repeated for every asset)
 - One file per fenced code block, first line a comment with the exact
   relative path, e.g.:
-    // packages/CatooWeb/art/ProceduralShrine/ProceduralShrine.js
-    <!-- packages/CatooWeb/art/ProceduralShrine/ProceduralShrine.preview.html -->
-- After the file blocks, output ONE final block titled REGISTRY ENTRY
-  in exactly this markdown format (appended to registry.md):
+    // packages/CatooWeb/shaders/InkWash/InkWash.js
+    <!-- packages/CatooWeb/ui/GlassCard/GlassCard.preview.html -->
+- After each asset's files, output a block titled REGISTRY ENTRY in
+  exactly this markdown format (these get appended to registry.md):
 
 ### [AssetName]
 - **Type**: [Web module (Three.js) | Web module (JS) | CSS component | Web Audio module]
@@ -223,11 +243,12 @@ OUTPUT FORMAT (strict)
 - **Dependencies**: [three 0.180 | none]
 - **Used in**: — (extracted from [source template name])
 - **Status**: stable
-- **Tags**: web, [3–6 specific lowercase tags, e.g. threejs, procedural, shrine, architecture, 3d]
+- **Tags**: web, [3–6 specific lowercase tags naming what the asset IS]
 - **Last updated**: [today's date]
 - **Improvement ideas**: [sub-parts or variants worth extracting later]
 
-- No extra prose outside the code blocks.
+- No extra prose outside the code blocks, except the CONTINUE? / queue
+  status lines.
 ```
 
 ---
