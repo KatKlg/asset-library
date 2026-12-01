@@ -1,0 +1,167 @@
+.scene-wash{background:linear-gradient(90deg,#e7e5d6fa 0%,#e7e5d6de 220px,#e7e5d66b 340px,transparent 485px,transparent 82%,#e7e5d62e 100%),linear-gradient(0deg,#e6e3d3f0 0%,#e6e3d3a1 10%,transparent 28%,transparent 92%,#e6e3d326 100%)}
+.paper-grain{opacity:.07}
+.app{min-height:0}
+.world-canvas canvas{outline:none}
+.map-panel{filter:drop-shadow(0 1px 7px #e5e3d4)}
+@media(min-width:1151px){
+  .quest-title{font-size:9px;letter-spacing:1.25px}
+  .quest-progress{font-size:10px}
+  .quest-card>p{font-size:19px;max-width:234px}
+  .quest-card{max-width:237px}
+  .journal-link{font-size:10px}
+  .player-hud{width:349px}
+  .player-name{font-size:9px;letter-spacing:1.1px}
+  .vitality-number{font-size:11px}
+  .vitality-number>span{font-size:8px}
+  .will-row{font-size:8px}
+  .will-row strong{font-size:12px}
+  .ability-name{font-size:8px}
+  .abilities-hud{width:365px}
+  .abilities-row{gap:15px}
+  .ability{width:73px}
+  .ability-tile{width:57px;height:58px}
+  .abilities-title{font-size:7px}
+  .stance-name{font-size:9px;letter-spacing:1.65px}
+  .focus-label{font-size:7px}
+  .focus-pip{width:12px;height:12px}
+  .map-zone{font-size:9px;letter-spacing:1.6px}
+  .control-hints>span,.control-hints>button,.footer-pause{font-size:9px}
+  .control-hints{gap:22px}
+}
+@media(max-width:650px){.scene-wash{background:linear-gradient(90deg,#e6e3d3d9,transparent 64%),linear-gradient(0deg,#e6e3d3ed,transparent 33%)}}
+@media(min-width:1000px) and (max-height:820px) and (min-height:481px){
+  .first-step{left:46px;bottom:161px;transform:none;align-items:flex-start;gap:9px;text-align:left}
+  .first-step>span:nth-child(2){font-size:17px;max-width:223px;white-space:normal;line-height:1.35}
+  .first-step>div>span{font-size:7px}
+  .first-step-rule{width:25px}
+}
+@media(pointer:coarse) and (orientation:portrait){
+  .player-hud{bottom:92px;left:20px;width:210px;gap:10px}
+  .portrait-wrap{width:45px;height:45px}
+  .player-level{left:15px}
+  .player-name{font-size:7px;letter-spacing:.3px}
+  .vitality-number{font-size:8px}
+  .vitality-number>span{font-size:6px}
+  .will-row{font-size:6px}
+  .will-row strong{font-size:10px}
+  .abilities-hud{bottom:19px;right:0;left:0;width:auto;display:flex;flex-direction:column;align-items:center}
+  .abilities-title{display:none}
+  .abilities-row{gap:15px;justify-content:center}
+  .ability{width:61px;gap:9px}
+  .ability-tile{width:46px;height:46px}
+  .ability-name{font-size:7px}
+  .ability-key{width:15px;height:12px;font-size:7px;line-height:10px}
+  .ability-divider{height:37px;margin-left:0;margin-right:0}
+  .ability-tile>svg{width:29px;height:29px}
+  .reservoir-count{font-size:8px}
+  .touch-controls{bottom:169px;left:20px;right:20px}
+  .touch-direction{width:124px;height:83px;grid-template-columns:repeat(3,38px);grid-template-rows:repeat(2,38px);gap:5px}
+  .touch-direction button{border-radius:5px}
+  .touch-combat{bottom:8px;gap:12px}
+  .touch-combat button{width:47px;height:47px}
+  .touch-combat button:last-child{width:58px;height:58px}
+  .first-step{bottom:auto;top:298px;left:18px;transform:none;align-items:flex-start;width:150px;text-align:left;gap:8px}
+  .first-step>span:nth-child(2){padding:0;background:none;font-size:14px;border-radius:0;line-height:1.4;max-width:150px}
+  .first-step-rule{width:25px}
+  .interaction-prompt{bottom:272px}
+  .stance-hud{left:auto;right:31px;bottom:95px;transform:none;display:flex;gap:4px}
+  .stance-symbol{display:none}
+  .stance-name{font-size:6px}
+  .focus-label{font-size:5px}
+  .focus-pip{width:9px;height:9px}
+  .focus-pips{gap:6px;margin-top:3px}
+  .journey-active .location-panel{top:18px}
+  .journey-active .chapter-eyebrow,.journey-active .location-poem,.journey-active .location-chinese,.journey-active .journal-link{display:none}
+  .journey-active .location-heading{margin:0}
+  .journey-active .location-heading h1{font-size:27px;line-height:1.05}
+  .journey-active .quest-card{margin-top:15px;padding-top:12px}
+  .journey-active .quest-card>p{font-size:15px;margin:9px 0}
+  .boss-health{top:208px;max-width:83%}
+  .boss-active .quest-card{display:none}
+  .boss-active .boss-health{top:112px}
+  .boss-active .boss-title{font-size:25px}
+  .boss-active .boss-phase{font-size:6px}
+  .toast,.toast-combat,.toast-spell,.toast-info{top:214px;font-size:10px}
+  .boss-active .toast{top:165px}
+  .chapter-announcement{top:31%}
+}
+@media(max-height:480px) and (min-width:600px){
+  .app{min-height:0;height:100dvh}
+  .topbar{height:54px;padding:0 20px}
+  .brand{min-width:177px}
+  .brand-name{font-size:26px}
+  .brand .seal{width:22px;height:31px;font-size:14px}
+  .brand-eyebrow{font-size:5px;letter-spacing:2.5px}
+  .brand-subtitle{font-size:5px;letter-spacing:1.9px}
+  .main-nav>button.active:after{bottom:8px}
+  .main-nav .nav-dot{bottom:5.5px}
+  .nav-count{top:9px}
+  .bottom-bar{height:28px;padding:0 20px}
+  .location-panel{left:22px;top:16px;width:220px}
+  .chapter-eyebrow,.location-poem,.location-chinese,.journal-link{display:none}
+  .location-heading{margin-top:0}
+  .location-heading h1{font-size:29px;line-height:1.05}
+  .location-heading h1 br{display:block}
+  .quest-card{margin-top:10px;padding-top:9px;max-width:218px}
+  .quest-title{font-size:6px}
+  .quest-card>p{font-size:14px;margin:8px 0}
+  .quest-progress{font-size:7px}
+  .map-panel{top:10px;right:16px;width:83px;gap:3px}
+  .map-north{font-size:9px}
+  .minimap-button{width:69px;height:69px}
+  .map-zone{font-size:5px;letter-spacing:.4px}
+  .map-coordinates,.quick-actions{display:none}
+  .player-hud{left:20px;bottom:13px;width:235px;gap:9px}
+  .portrait-wrap{width:43px;height:43px}
+  .player-level{width:17px;height:17px;left:14px;line-height:14px;font-size:9px}
+  .player-name{font-size:6px;margin-bottom:6px}
+  .vitality-number{font-size:8px}
+  .health{height:6px}
+  .mana{height:3px;margin-bottom:3px}
+  .stamina{height:2px}
+  .will-row{margin-top:5px}
+  .abilities-hud{bottom:13px;right:19px;width:246px}
+  .abilities-title{display:none}
+  .abilities-row{gap:6px}
+  .ability{width:51px;gap:9px}
+  .ability-tile{width:39px;height:39px}
+  .ability-name{font-size:6px}
+  .ability-tile>svg{width:25px;height:25px}
+  .ability-divider{height:31px}
+  .stance-hud{bottom:14px;gap:4px}
+  .stance-symbol{display:none}
+  .stance-name{font-size:6px}
+  .focus-pips{margin-top:3px}
+  .focus-label{font-size:5px}
+  .first-step{bottom:88px;width:280px;gap:4px}
+  .first-step-rule{display:none}
+  .first-step>span:nth-child(2){font-size:16px;max-width:none;white-space:nowrap}
+  .first-step>div>span{font-size:6px}
+  .touch-controls{bottom:96px;left:20px;right:20px}
+  .touch-direction{height:64px;width:103px;grid-template-columns:repeat(3,31px);grid-template-rows:repeat(2,29px);gap:4px}
+  .touch-combat{bottom:7px;gap:10px}
+  .touch-combat button{width:37px;height:37px}
+  .touch-combat button:last-child{width:46px;height:46px}
+  .boss-health{top:15px;max-width:39%;width:330px}
+  .boss-title{font-size:22px;gap:9px}
+  .boss-phase{font-size:6px}
+  .boss-bar{height:4px}
+  .interaction-prompt{bottom:95px;padding:8px 13px;gap:9px}
+  .interaction-prompt strong{font-size:18px}
+  .interaction-prompt small{font-size:8px}
+  .interaction-prompt>kbd{width:23px;height:23px}
+  .toast,.toast-info,.toast-spell,.toast-combat{top:77px;font-size:9px;max-width:60%;white-space:normal;padding:8px 13px}
+  .chapter-announcement{top:25%;padding:15px 25px;gap:8px}
+  .chapter-announcement h2{font-size:30px}
+  .chapter-announcement p{font-size:9px}
+  .modal-backdrop{inset:54px 0 28px;padding:12px}
+  .modal{padding:26px 29px;overflow:auto}
+  .modal-eyebrow{font-size:7px}
+  .modal h2{font-size:31px}
+  .modal-close{top:10px;right:12px;width:27px;height:27px}
+  .modal-death,.modal-victory{overflow:auto}
+  .modal .ending-stats{padding:10px 0}
+}
+
+/* Mineral-blue instruments with legible paper labels. */
+:root{color:#263d4f;--ink:#263d4f;--muted:#577082}.location-panel{background:#e8e6d6e8;padding:18px!important;border-left:3px solid #a88953;width:275px!important;box-shadow:0 5px 22px #1a394625}.location-panel h1{color:#263d4f!important;font-size:37px!important}.location-poem,.quest-card p{font-family:Manrope,Arial, GameChineseDisplay, sans-serif !important;font-size:12px!important;color:#2d465b!important}.location-panel .eyebrow,.quest-title,.quest-progress,.journal-link{color:#334f64!important}.quest-card{background:#c9d8d6!important;padding:12px!important}.player-hud{background:#213e53ed;padding:12px!important;border-top:2px solid #b9995e}.player-name,.vitality-number,.will-counter{color:#f1e8d1!important}.abilities-hud{background:#233f53df;padding:12px;border-top:2px solid #ae925d}.ability-tile{background:#355b70!important;border:1px solid #b99a61!important;color:#f0e3c6!important}.ability-name,.abilities-title{color:#f1e6ce!important;font-family:Manrope,Arial, GameChineseDisplay, sans-serif !important}.stance-hud{background:#233f53dd;padding:10px;color:#f4e5c4!important}.stance-name,.focus-label{color:#f3e8d2!important}.map-zone,.map-coordinates{background:#e4e7dbdf;color:#254d65!important;padding:3px 8px}.first-step{color:#f3e6c8!important}.first-step>span{font-size:24px}.first-step>div>span{color:#e6dac3!important}.enemy-label{color:#fff2d6!important;background:#244859d4;padding:5px 8px}.topbar{color:#274659}.quick-actions button{background:#e9e8d9;color:#28485d}.health-bar{background:#a58d62}
