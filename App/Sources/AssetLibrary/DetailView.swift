@@ -8,9 +8,13 @@ import AppKit
 
 struct DetailView: View {
     let asset: Asset
+    var isFavorite = false
+    var isArchived = false
+    var onToggleFavorite: () -> Void = {}
+    var onToggleArchive: () -> Void = {}
 
     private var metaFields: [(String, String)] {
-        ["Type", "Status", "Package", "Import", "Used in", "Dependencies",
+        ["Type", "Status", "Package", "Import", "Source", "Used in", "Dependencies",
          "Last updated", "Parameters", "Improvement ideas"]
             .compactMap { key in
                 guard let v = asset.metaValue(key), !v.isEmpty else { return nil }
@@ -25,7 +29,19 @@ struct DetailView: View {
                 HStack(spacing: 10) {
                     Text(asset.name).font(.title.bold())
                     Badge(text: asset.category, tint: .purple)
+                    if asset.featured { Badge(text: "Featured", tint: .yellow) }
                     if !asset.status.isEmpty { Badge(text: asset.status, tint: .teal) }
+                    Spacer()
+                    Button(action: onToggleFavorite) {
+                        Image(systemName: isFavorite ? "star.fill" : "star")
+                            .font(.title3)
+                            .foregroundStyle(isFavorite ? .yellow : .secondary)
+                    }
+                    .buttonStyle(.borderless)
+                    .help(isFavorite ? "Remove from Favorites" : "Add to Favorites")
+                    Button(isArchived ? "Unarchive" : "Archive", action: onToggleArchive)
+                        .controlSize(.small)
+                        .help(isArchived ? "Bring this asset back into the lists" : "Hide this asset from the lists")
                 }
                 Text(asset.location.group + (asset.location.subgroup.isEmpty ? "" : " › " + asset.location.subgroup))
                     .font(.callout).foregroundStyle(.secondary)

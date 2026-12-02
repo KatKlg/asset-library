@@ -29,6 +29,10 @@ struct Asset: Identifiable {
 
     var description: String { metaValue("Description") ?? "" }
     var status: String { metaValue("Status") ?? "" }
+    /// Donor template this asset was extracted from (web assets), "" for originals.
+    var source: String { metaValue("Source") ?? "" }
+    /// Curated starter set — broadly reusable across projects.
+    var featured: Bool { metaValue("Featured") == "yes" }
     var tags: [String] {
         (metaValue("Tags") ?? "")
             .split(separator: ",")
