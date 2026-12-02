@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Gradient Sky preview</title><link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/","three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.webgpu.js","three/tsl":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.tsl.js"}}</script>
+<style>:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101419}body{display:grid;place-items:center;padding:16px}#frame{position:relative;width:min(1100px,100%);height:min(760px,100%);overflow:hidden;border:1px solid #293139;border-radius:8px;background:#070b0e}canvas{display:block;width:100%;height:100%}#error{position:fixed;inset:auto 16px 16px;color:#ffd4d4;background:#4a1717;padding:12px;display:none;white-space:pre-wrap;font:12px monospace;z-index:2000}@media(max-width:600px){body{padding:8px}#frame{height:100%;border-radius:4px}}</style></head><body><main id="frame" aria-label="Gradient Sky asset preview"></main><pre id="error"></pre>
+<script type="module">
+import * as THREE2 from "three/webgpu";
+
+import * as THREE from "three/webgpu";
+import {
+  Fn,
+  uniform,
+  vec3,
+  float,
+  normalize,
+  dot,
+  pow,
+  mix,
+  abs,
+  smoothstep,
+  max
+} from "three/tsl";
+import { WebGLRenderer as GLRenderer, CanvasTexture as PreviewCanvasTexture, RepeatWrapping as PreviewRepeatWrapping, SRGBColorSpace as PreviewSRGBColorSpace, EquirectangularReflectionMapping as PreviewEquirectangularReflectionMapping, Matrix3 as PreviewMatrix3 } from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import * as TSL from 'three/tsl';
+window.__ASSET_READY__=false;
+addEventListener('error',event=>{window.__ASSET_ERROR__=String(event.error||event.message);const e=document.querySelector('#error');e.textContent=window.__ASSET_ERROR__;e.style.display='block';});
+addEventListener('unhandledrejection',event=>{window.__ASSET_ERROR__=String(event.reason?.stack||event.reason);const e=document.querySelector('#error');e.textContent=window.__ASSET_ERROR__;e.style.display='block';});
+try {
+/**
+ * GradientSky — extracted from the world-building template.
+ * Standalone source-preserving asset; generated 2026-12-02.
+ * Preview dependency: Three.js 0.180.0 from jsDelivr.
+ */
+// .tmp/extract/entries/GradientSky.js
+
+// output/app/grass/sky.js
+
+
+function makeSky() {
+  const sunDir = uniform(new THREE.Vector3(0.4, 0.55, 0.6).normalize());
+  const zenithColor = vec3(0.16, 0.34, 0.62);
+  const horizonColor = vec3(0.68, 0.77, 0.85);
+  const groundHaze = vec3(0.52, 0.58, 0.55);
+  const sunTint = vec3(1, 0.94, 0.82);
+  const sample = Fn(([rayDir]) => {
+    const dir = normalize(rayDir);
+    const y = dir.y;
+    const grad = mix(horizonColor, zenithColor, pow(y.clamp(0, 1), 0.55));
+    const base = mix(groundHaze, grad, smoothstep(-0.12, 0.02, y)).toVar();
+    base.addAssign(vec3(0.7, 0.72, 0.7).mul(pow(float(1).sub(abs(y)), 9)).mul(0.22));
+    const sd = max(dot(dir, sunDir), 0);
+    base.addAssign(sunTint.mul(pow(sd, 6).mul(0.05)));
+    base.addAssign(sunTint.mul(pow(sd, 120).mul(0.25)));
+    base.addAssign(sunTint.mul(pow(sd, 2600).mul(40)));
+    return base.mul(0.55);
+  });
+  function setSunAngles(elevationDeg, azimuthDeg) {
+    const el = elevationDeg * Math.PI / 180;
+    const az = azimuthDeg * Math.PI / 180;
+    sunDir.value.set(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az)).normalize();
+  }
+  setSunAngles(29, 215);
+  return { sample, sunDir, setSunAngles };
+}
+
+// .tmp/extract/entries/GradientSky.js
+function createGradientSky(params = {}) {
+  const sky = makeSky();
+  const elevation = params.elevation ?? 29;
+  const azimuth = params.azimuth ?? 215;
+  sky.setSunAngles(elevation, azimuth);
+  return sky;
+}
+
+
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x101419);
+const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.05, 50000);
+const renderer = new THREE.WebGPURenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); renderer.setSize(innerWidth,innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+document.querySelector('#frame').appendChild(renderer.domElement);
+await renderer.init();
+const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping=true; controls.autoRotate=true; controls.autoRotateSpeed=0.45;
+scene.add(new THREE.HemisphereLight(0xdce8f2,0x30342c,1.4));
+const key = new THREE.DirectionalLight(0xfff0d8,2.4); key.position.set(8,14,10); scene.add(key);
+function fit(object, margin=1.5) {
+  const box=new THREE.Box3().setFromObject(object), center=box.getCenter(new THREE.Vector3()), size=box.getSize(new THREE.Vector3());
+  const radius=Math.max(size.length()*0.5,0.5); camera.near=Math.max(0.02,radius/1000); camera.far=Math.max(1000,radius*30); camera.updateProjectionMatrix();
+  camera.position.copy(center).add(new THREE.Vector3(radius*0.9,radius*0.55,radius*1.25).multiplyScalar(margin)); controls.target.copy(center); controls.update();
+}
+let elapsed=0; const clock=new THREE.Clock();
+function start(update=()=>{}) {
+  renderer.setAnimationLoop(()=>{ const dt=Math.min(clock.getDelta(),1/30); elapsed+=dt; controls.update(); update(dt,elapsed); renderer.render(scene,camera); });
+  renderer.render(scene,camera);
+  window.__renderInfo={frame:renderer.info.frame,drawCalls:renderer.info.render.drawCalls,triangles:renderer.info.render.triangles};
+}
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+
+const asset=createGradientSky(); scene.backgroundNode=asset.sample(TSL.positionWorldDirection); camera.position.set(0,2,8); controls.target.set(0,2,0); start(); window.__asset=asset;
+window.__ASSET_READY__=true;
+} catch(error) { window.__ASSET_ERROR__=String(error?.stack||error); const e=document.querySelector('#error'); e.textContent=window.__ASSET_ERROR__; e.style.display='block'; throw error; }
+</script></body></html>

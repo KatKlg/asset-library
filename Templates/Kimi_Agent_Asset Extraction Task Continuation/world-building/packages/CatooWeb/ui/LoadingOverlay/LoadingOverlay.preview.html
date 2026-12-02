@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Loading Overlay preview</title><link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/","three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.webgpu.js","three/tsl":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.tsl.js"}}</script>
+<style>:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101419}body{display:grid;place-items:center;padding:16px}#frame{position:relative;width:min(1100px,100%);height:min(760px,100%);overflow:hidden;border:1px solid #293139;border-radius:8px;background:#070b0e}canvas{display:block;width:100%;height:100%}#error{position:fixed;inset:auto 16px 16px;color:#ffd4d4;background:#4a1717;padding:12px;display:none;white-space:pre-wrap;font:12px monospace;z-index:2000}@media(max-width:600px){body{padding:8px}#frame{height:100%;border-radius:4px}}</style></head><body><main id="frame" aria-label="Loading Overlay asset preview"></main><pre id="error"></pre>
+<script type="module">
+
+window.__ASSET_READY__=false;
+addEventListener('error',event=>{window.__ASSET_ERROR__=String(event.error||event.message);const e=document.querySelector('#error');e.textContent=window.__ASSET_ERROR__;e.style.display='block';});
+addEventListener('unhandledrejection',event=>{window.__ASSET_ERROR__=String(event.reason?.stack||event.reason);const e=document.querySelector('#error');e.textContent=window.__ASSET_ERROR__;e.style.display='block';});
+try {
+/**
+ * LoadingOverlay — extracted from the world-building template.
+ * Standalone source-preserving asset; generated 2026-12-02.
+ * Preview dependency: Three.js 0.180.0 from jsDelivr.
+ */
+// .tmp/extract/entries/LoadingOverlay.js
+function createLoadingOverlay(params = {}) {
+  const title = params.title ?? "\u4E16\u754C";
+  const stage = params.stage ?? "\u6B63\u5728\u542F\u52A8\u2026";
+  const progress = params.progress ?? 0;
+  const error = params.error ?? "";
+  const root = document.createElement("div");
+  root.className = "loading-overlay-asset";
+  root.innerHTML = `<style>
+  .loading-overlay-asset{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;background:#05131c;color:#cfe6f0;font-family:ui-monospace,"SF Mono",Menlo,monospace;transition:opacity .5s ease;opacity:1}
+  .loading-overlay-asset.done{opacity:0;pointer-events:none}.loading-overlay-asset h1{font-size:15px;font-weight:600;letter-spacing:.34em;color:#d9ecf4;margin:0}
+  .loading-overlay-asset .stage{font-size:11px;color:#7ea6ba;letter-spacing:.04em;min-height:14px;text-align:center}.loading-overlay-asset .bar{position:relative;width:min(260px,70vw);height:2px;background:rgba(160,200,220,.16);overflow:hidden}
+  .loading-overlay-asset .bar i{display:block;height:100%;width:0;background:#7fc0e2;transition:width .28s ease}.loading-overlay-asset .bar::after{content:'';position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,rgba(127,192,226,.85),transparent);animation:loading-asset-sweep 1.25s ease-in-out infinite;will-change:transform}
+  .loading-overlay-asset .error{display:none;max-width:640px;font-size:12px;line-height:1.8;color:#8fb4c6}.loading-overlay-asset.failed .error{display:block}
+  @keyframes loading-asset-sweep{from{transform:translateX(-110%)}to{transform:translateX(360%)}}@media(prefers-reduced-motion:reduce){.loading-overlay-asset .bar::after{animation:none}}
+  </style><h1></h1><div class="stage"></div><div class="bar"><i></i></div><div class="error"></div>`;
+  root.querySelector("h1").textContent = title;
+  root.setProgress = (value, label) => {
+    root.querySelector(".bar i").style.width = `${Math.max(0, Math.min(1, value)) * 100}%`;
+    if (label !== void 0) root.querySelector(".stage").textContent = label;
+  };
+  root.done = () => root.classList.add("done");
+  root.fail = (message) => {
+    root.classList.add("failed");
+    root.querySelector(".error").textContent = message;
+  };
+  root.setProgress(progress, stage);
+  if (error) root.fail(error);
+  return root;
+}
+
+
+const asset=createLoadingOverlay({stage:'正在生成岛屿与天空…'}); document.querySelector('#frame').appendChild(asset); let p=0; const timer=setInterval(()=>{p=(p+0.04)%1;asset.setProgress(p);},250); window.__asset=asset;
+window.__ASSET_READY__=true;
+} catch(error) { window.__ASSET_ERROR__=String(error?.stack||error); const e=document.querySelector('#error'); e.textContent=window.__ASSET_ERROR__; e.style.display='block'; throw error; }
+</script></body></html>
