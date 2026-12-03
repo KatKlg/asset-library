@@ -107,6 +107,16 @@ PART 3 — DELIVERY (this is what counts as "done")
   skipped assets. When a reply gets long, finish the current asset,
   write "CONTINUE?" and stop; on "continue" resume with the next
   asset. Never shrink an asset to fit more into a reply.
+- SOURCE FORM: deliver the original, readable, UNMINIFIED source code.
+  Never deliver Vite/webpack/rollup production bundles or minified files.
+  If all you can recover is a compiled deployment, say so explicitly
+  before extracting — that changes whether I want the batch at all.
+- Previews must be fully self-contained: no imports of local files
+  (neither `import ... from './X.js'` nor `await import('./X.js')`) —
+  those fail when the HTML is opened via file://. Inline the asset code
+  into the preview script instead. Only CDN imports for three are allowed.
+- Deliver `registry-entries.md` covering EVERY asset folder you created —
+  the final count of entries must equal the count of asset folders.
 - FINAL MESSAGE: a manifest listing every file actually included in
   the archive, the run-tested status of each asset, the inventory
   count vs. delivered count, and anything NOT delivered under the

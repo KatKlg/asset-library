@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🪵 Cabin in the Woods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=EB+Garamond:ital@0;1&amp;display=swap" rel="stylesheet"/>
+<style>
+  /* Fallback styles inlined here: if module loading fails, src/ui/styles.css never applies and #err must stay visible */
+  body { margin: 0; overflow: hidden; background: #0e1410; }
+  #err {
+    display: none; position: fixed; left: 12px; bottom: 12px; right: 12px; z-index: 99;
+    background: rgba(120, 10, 10, .9); color: #fff; padding: 10px 14px;
+    border-radius: 8px; font: 12px/1.5 ui-monospace, monospace; white-space: pre-wrap;
+    max-height: 40vh; overflow: auto;
+  }
+</style>
+  <script type="module" crossorigin="" src="/assets/index-TT6eimsf.js"></script>
+  <link rel="stylesheet" crossorigin="" href="/assets/index-CWwLAwd8.css"/>
+<script src="https://www.kimi.com/sdk-seed.js" defer="" data-kimi-disable-watermark="false" data-kimi-analytics="false"></script></head>
+<body>
+<div id="err"></div>
+<script>
+  // Error overlay: errors are directly visible in screenshot verification (capture=true is needed to catch module load failures)
+  function showErr(msg) {
+    const el = document.getElementById('err');
+    if (!el) return;
+    el.style.display = 'block';
+    el.textContent += msg + '\n';
+    window.__scene = window.__scene || {};
+    window.__scene.error = (window.__scene.error || '') + msg + '\n';
+  }
+  window.addEventListener('error', (e) => {
+    if (e.target && e.target !== window && e.target.tagName) {
+      showErr('Resource failed to load: ' + (e.target.src || e.target.href || e.target.tagName));
+    } else {
+      showErr(e.error?.stack || e.message || String(e));
+    }
+  }, true);
+  window.addEventListener('unhandledrejection', (e) => showErr('Promise: ' + (e.reason?.stack || e.reason)));
+</script>
+
+
+</body></html>

@@ -1,0 +1,170 @@
+{
+  "source": "https://openworld.ok.kimi.link/",
+  "recovered_at": "2026-10-12",
+  "kind": "public-deployment-recovery",
+  "original_source_project": false,
+  "files": [
+    {
+      "path": "assets/glb/horse/h_canter.glb",
+      "url": "https://openworld.ok.kimi.link/assets/glb/horse/h_canter.glb",
+      "bytes": 33192,
+      "sha256": "3c0ee3dc805792325c717a54a8d7788a54719f322a2c99f2622c5b1f58006361"
+    },
+    {
+      "path": "assets/glb/horse/h_gallop.glb",
+      "url": "https://openworld.ok.kimi.link/assets/glb/horse/h_gallop.glb",
+      "bytes": 33548,
+      "sha256": "f4176eedf9713d8e41be31c54a78d8c5c0a8acfdf589f172652bd70754f94ce6"
+    },
+    {
+      "path": "assets/glb/horse/h_idle_01.glb",
+      "url": "https://openworld.ok.kimi.link/assets/glb/horse/h_idle_01.glb",
+      "bytes": 61080,
+      "sha256": "b35ec0c14423406bec127d63b7a58ddeab5902bb7e87f72b86194962f9b823b7"
+    },
+    {
+      "path": "assets/glb/horse/h_trot.glb",
+      "url": "https://openworld.ok.kimi.link/assets/glb/horse/h_trot.glb",
+      "bytes": 36100,
+      "sha256": "f24b735041b1a67ea13a48920626b6ff37a38674b83eb5a923a73bc2a6175c95"
+    },
+    {
+      "path": "assets/glb/horse/h_walk.glb",
+      "url": "https://openworld.ok.kimi.link/assets/glb/horse/h_walk.glb",
+      "bytes": 39672,
+      "sha256": "9d83d6fc5921de3cbb0ed9abd913ff03b47031fb9eb0ac0ff62ab11fac19f5ec"
+    },
+    {
+      "path": "assets/glb/horse/horse_white_broad_v2_rigged.glb",
+      "url": "https://openworld.ok.kimi.link/assets/glb/horse/horse_white_broad_v2_rigged.glb",
+      "bytes": 39215336,
+      "sha256": "a16f89c78f635b26c212b50c3fce0716b9e2efe56a8667fc14cc254e540c685d"
+    },
+    {
+      "path": "assets/glb/horse/rider_canter.glb",
+      "url": "https://openworld.ok.kimi.link/assets/glb/horse/rider_canter.glb",
+      "bytes": 23584,
+      "sha256": "41d34ad98e1acaa1624d3b2e479b7ead4684dd59eea4ac440bc984dbab8610b9"
+    },
+    {
+      "path": "assets/glb/horse/rider_gallop.glb",
+      "url": "https://openworld.ok.kimi.link/assets/glb/horse/rider_gallop.glb",
+      "bytes": 24464,
+      "sha256": "77f18d592f76b994666a472d0543b27ab2f1641112d6acae50f2df550fd84672"
+    },
+    {
+      "path": "assets/glb/horse/rider_idle_01.glb",
+      "url": "https://openworld.ok.kimi.link/assets/glb/horse/rider_idle_01.glb",
+      "bytes": 55696,
+      "sha256": "5cfa57c593f4661f21a14f332fb4fcc349d5643b63f4d929bfabb1d82e1b5e96"
+    },
+    {
+      "path": "assets/glb/horse/rider_short_vest_v2_rigged.glb",
+      "url": "https://openworld.ok.kimi.link/assets/glb/horse/rider_short_vest_v2_rigged.glb",
+      "bytes": 20184204,
+      "sha256": "3e65c68b46941a5a27d5c26b857cb17e85a88e0879a47111e98193a69f2acc69"
+    },
+    {
+      "path": "assets/glb/horse/rider_trot.glb",
+      "url": "https://openworld.ok.kimi.link/assets/glb/horse/rider_trot.glb",
+      "bytes": 25916,
+      "sha256": "5e6014af641c657f87d665162c891b09cd0def65651cad2c40616803e6722a72"
+    },
+    {
+      "path": "assets/glb/horse/rider_walk.glb",
+      "url": "https://openworld.ok.kimi.link/assets/glb/horse/rider_walk.glb",
+      "bytes": 26016,
+      "sha256": "580d098098b274347f8612d36f005280f378c8177527be5337004409c909a059"
+    },
+    {
+      "path": "assets/index-CWwLAwd8.css",
+      "url": "https://openworld.ok.kimi.link/assets/index-CWwLAwd8.css",
+      "bytes": 6678,
+      "sha256": "c1b03b2ce706b74e6cc83be44f37fc140296b75a9be0a30880b760ce5002e4a6"
+    },
+    {
+      "path": "assets/index-TT6eimsf.js",
+      "url": "https://openworld.ok.kimi.link/assets/index-TT6eimsf.js",
+      "bytes": 1175593,
+      "sha256": "07e66d4f3c27b0f0c54a79a061597e8d454380eb00939a9561a2ac9efd05f43d"
+    },
+    {
+      "path": "data/grassfield.json",
+      "url": "https://openworld.ok.kimi.link/data/grassfield.json",
+      "bytes": 56,
+      "sha256": "a7514522bfde07da2e77a6f8269bc2a9b7d4ee211cea46fcacdfd2e2694a1d8e"
+    },
+    {
+      "path": "data/scene.json",
+      "url": "https://openworld.ok.kimi.link/data/scene.json",
+      "bytes": 214866,
+      "sha256": "49577feb8bd2241a518da4d20cd42d7d8bc2b4d6dad2f088d9473fc90197e658"
+    },
+    {
+      "path": "data/terrain/grassfield.png",
+      "url": "https://openworld.ok.kimi.link/data/terrain/grassfield.png",
+      "bytes": 2250761,
+      "sha256": "e86663ada4733f700f2e0dc02567af04727bb2bf6831be99261d0cae7e8da02c"
+    },
+    {
+      "path": "data/terrain/heights.json",
+      "url": "https://openworld.ok.kimi.link/data/terrain/heights.json",
+      "bytes": 809382,
+      "sha256": "b12b9f850fc2e8f44947cb51c9ff30d2676c9a9ec0b6a69fb4c4340450a066aa"
+    },
+    {
+      "path": "data/terrain/splat0.png",
+      "url": "https://openworld.ok.kimi.link/data/terrain/splat0.png",
+      "bytes": 2231541,
+      "sha256": "7d02936734d8b9059635e635248b316d8abcdb3c3427a94675f1d6fffa704bc2"
+    },
+    {
+      "path": "data/terrain/splat1.png",
+      "url": "https://openworld.ok.kimi.link/data/terrain/splat1.png",
+      "bytes": 192552,
+      "sha256": "6f7b5ab8632430475feb06773ff782306e2fade39104e312a6d8e8ef100ece66"
+    },
+    {
+      "path": "data/terrain.json",
+      "url": "https://openworld.ok.kimi.link/data/terrain.json",
+      "bytes": 242312,
+      "sha256": "42a521b2a594bc775814620cf8888f43516aafb3f78f5392250a8129b38c7a99"
+    },
+    {
+      "path": "data/tex/forestground01.webp",
+      "url": "https://openworld.ok.kimi.link/data/tex/forestground01.webp",
+      "bytes": 60602,
+      "sha256": "d949fc7c66393dbf307c5114f4a52e645c3bde33965039bf2570cd90e1b9e0b9"
+    },
+    {
+      "path": "data/tex/grass02.webp",
+      "url": "https://openworld.ok.kimi.link/data/tex/grass02.webp",
+      "bytes": 27718,
+      "sha256": "d116dbda8e2bf46bae2cd0472721935a88f34707371d224a186345d4c6e8b2ad"
+    },
+    {
+      "path": "data/tex/rock01.webp",
+      "url": "https://openworld.ok.kimi.link/data/tex/rock01.webp",
+      "bytes": 586450,
+      "sha256": "823f201169fe355c4b8ef9616fdf8bd72423ebc541b22af38ff170df10497332"
+    },
+    {
+      "path": "data/tex/soil01.webp",
+      "url": "https://openworld.ok.kimi.link/data/tex/soil01.webp",
+      "bytes": 34016,
+      "sha256": "d70f69ffc2d19bf98c7d245684bc7591db1000f7cfd0d0ef3d61584ce22e560e"
+    },
+    {
+      "path": "data/tex/soil02.webp",
+      "url": "https://openworld.ok.kimi.link/data/tex/soil02.webp",
+      "bytes": 27022,
+      "sha256": "bada59f141b359ea0094f5bd7fee34508ed72d66e474c52302d5215f6c71cc67"
+    },
+    {
+      "path": "index.html",
+      "url": "https://openworld.ok.kimi.link/index.html",
+      "bytes": 2041,
+      "sha256": "76906e091aba514216026ab60a334cde0f58df67781e9ad06f6d03a946d52bb3"
+    }
+  ]
+}
